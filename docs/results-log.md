@@ -1,6 +1,6 @@
 # Execution results log
 
-Use one entry per run. At project handoff, record actual output and links to reports. No test run against the Sporty Shoes application is recorded yet because its source/URL was not supplied.
+This log records browser observations and automated execution against the included local demo app. The original capstone app was not supplied, so the demo is the runnable test target.
 
 | Date/time | Build/commit | Environment | Suite/command | Passed | Failed | Evidence / defects |
 |---|---|---|---|---:|---:|---|
