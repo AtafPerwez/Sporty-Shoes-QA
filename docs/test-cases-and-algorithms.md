@@ -1,6 +1,8 @@
 # Test cases and algorithms
 
-## Integration contract
+## Target and integration contract
+
+The primary target is the local demo application in `src/main`. It implements the capstone flows and endpoints with in-memory data. Adidas India (`https://www.adidas.co.in/`) is only a read-only reference; no load or purchase tests are performed there.
 
 The automation expects UI routes `/`, `/register`, `/login`, `/cart`, `/dashboard`, `/profile`, `/orders`, and `/checkout`, with product detail links reachable from the home product list. Add stable `data-testid` hooks: `product-list`, repeated `product-card`, `product-detail`, `product-name`, `registration-form`, `login-form`, `cart`, `profile-form`, `order-history`, and `checkout`. An unauthenticated protected route may redirect to a visible login form; authenticated testing should use a disposable seeded account. Extend this list as the app is provided. Prefer test IDs over CSS classes or visible copy because styling and copy change more often.
 
@@ -19,6 +21,11 @@ API contracts: `GET /api/products` returns HTTP 200 JSON array, non-empty in see
 | UI-07 | Profile | Open `/profile`; profile/dashboard view or login requirement renders | Selenium |
 | UI-08 | Order history | Open `/orders`; history/dashboard view or login requirement renders | Selenium |
 | UI-09 | Checkout | Open `/checkout`; checkout view or login requirement renders | Selenium |
+| ADI-01 | Home | Open Adidas India; assert home title and shoe catalog link | Selenium, read-only |
+| ADI-02 | Catalog | Open `/shoes`; assert catalog title and at least one product detail link | Selenium, read-only |
+| ADI-03 | Product detail | Open the observed Handball Spezial product page; assert title, product heading, INR price | Selenium, read-only |
+| ADI-04 | Login route | Open `/account-login`; assert route/navigation is present without entering credentials | Selenium, read-only |
+| ADI-05 | Cart observation | Open `/cart`; manual observation found only footer/support content, no cart UI | Observational finding |
 | API-01 | Products | GET `/api/products`; assert 200, JSON, array and product identifiers/names | JUnit + Postman |
 | API-02 | Users | GET `/api/users`; assert 200, JSON array, no password data | JUnit + Postman |
 | PERF-01 | Home | Load `/` at configured concurrency; assert 200; inspect latency/throughput/errors | JMeter |
@@ -49,6 +56,8 @@ API contracts: `GET /api/products` returns HTTP 200 JSON array, non-empty in see
 2. Each virtual user requests home and product detail in sequence on each loop.
 3. Assert each response code is 200; save JTL results and HTML report.
 4. Review p50/p95 response time, throughput, error percentage, and host resource metrics. Compare with a stated baseline/SLO; increase load in controlled steps.
+
+Do not run this against Adidas: it is a public production service and the user supplied its URL only for storefront checks. A load run requires an authorized test endpoint.
 
 ## Evidence and results
 

@@ -2,14 +2,14 @@
 
 **Project:** Automation Testing Capstone — Sporty Shoes Website  
 **Prepared:** 30 November 2026  
-**Tester:** Student / project owner (enter name before submission)  
-**Repository:** Local project workspace; publish to the student's GitHub repository and replace this line with its URL before submission.
+**Tester / project owner:** Ataf Perwez
+**Repository:** https://github.com/AtafPerwez/Sporty-Shoes-QA
 
 ## 1. Purpose and scope
 
 This project adds a QA layer for the Sporty Shoes shopping application. It covers browser-facing page checks, API contract checks, and a repeatable load scenario for the home and product detail pages. The suite uses Selenium WebDriver, JUnit 5, REST Assured, JMeter, Postman, Maven, and Git-ready source artifacts.
 
-The supplied workspace did not contain the original Sporty Shoes application or a deployed instance. The result is a prepared testing framework with an explicit app integration contract, not a claim of end-to-end execution against the missing system. The user/account and purchase journey are represented in the acceptance test plan; final interaction-level assertions should be bound to the supplied app's controls and a test account.
+The supplied workspace did not contain the original Sporty Shoes application. To make the QA work executable, this repository includes a Spring Boot demo storefront with product browsing, registration/login, profile editing, cart, checkout, order history, and the requested REST endpoints. The user-supplied Adidas URL is documented only as an external reference and is not used for API/load testing or purchase actions.
 
 ## 2. Requirements and concepts
 
@@ -36,23 +36,22 @@ The supplied workspace did not contain the original Sporty Shoes application or 
 | GET | `/api/products` | 200 JSON array | Non-empty seeded list; objects include `id`, `name` |
 | GET | `/api/users` | 200 JSON array | Objects omit password/hash fields; endpoint should be admin-protected in production |
 
+The local demo also provides registration, login, profile, cart, checkout, and order-history API routes used by the sample UI tests. Data lives in memory and resets when the app restarts.
+
 The application owner must implement or confirm these routes and response fields. Tests intentionally do not prescribe backend language or persistence design because source code was not supplied.
 
 ## 5. Execution process
 
-1. Obtain the original app source or a test deployment; confirm routes, selectors, API shape, and safe test data.
-2. Install Java 17+, Maven, a supported browser, JMeter 5.6+, and Postman/Newman.
-3. Configure `baseUrl` and `apiBaseUrl`. Add the documented `data-testid` attributes or adapt selectors to the real app.
-4. Create a disposable synthetic account and product fixture. Keep secrets out of Git.
-5. Run `mvn test -DbaseUrl=... -DapiBaseUrl=...`; inspect `target/surefire-reports/`.
-6. Import and run the Postman collection; save the collection-run result.
-7. Run the JMeter plan with a small load against a non-production environment; save JTL and HTML report; scale only within an approved test profile.
-8. Record the environment, versions, command, results, and defects in `docs/results-log.md`.
-9. Commit the complete repository and publish it to GitHub. Insert the public/private repository URL here (and ensure reviewers have access).
+1. Start the local sample app with `mvn spring-boot:run`.
+2. Run `mvn test`; inspect `target/surefire-reports/` for service, API, and Selenium results.
+3. Import and run the Postman collection against the local app; save the collection-run result.
+4. Run JMeter against `localhost` with a small user count; save JTL and HTML report.
+5. Record versions, commands, results, and defects in `docs/results-log.md`.
+6. The public repository is https://github.com/AtafPerwez/Sporty-Shoes-QA.
 
 ## 6. Acceptance criteria and status
 
-Artifacts and run instructions are present. Execution acceptance remains pending until the actual app is connected: UI pages and key purchase/profile flows pass; both APIs satisfy the documented contracts; JMeter results have no unexplained errors and meet a project-agreed latency/throughput target; the run log includes evidence. No performance threshold is invented here because the application owner did not provide an SLO or baseline.
+The local demo acceptance run is complete: 11 active Maven tests passed (5 unit, 3 API, 3 Selenium), all 8 Newman assertions passed, and the 4-request JMeter smoke run had no errors. Four Adidas reference tests remain skipped because the third-party storefront is not the project-under-test; the browser observation does not represent QA certification of Adidas. The recorded local load run is a script smoke check, not a capacity benchmark.
 
 ## 7. Security and quality considerations
 
@@ -68,4 +67,4 @@ The users-list API can expose personal information. Restrict it to administrator
 
 ## 9. Conclusion
 
-The repository supplies an organized, extensible starting suite for quality assurance of Sporty Shoes and documents the path from test design through execution and reporting. To claim project completion against the live application, connect its real source/deployment, map the test hooks, execute every suite, record evidence, and publish the repository link above.
+The repository supplies an executable Sporty Shoes demo and a repeatable quality suite, with test design, algorithms, execution steps, and actual run results documented. The requested endpoints and storefront user journey are covered locally. Connecting the suite to the original production application would require its source or an authorized test deployment; the included demo provides a complete, reviewable capstone in the meantime.
